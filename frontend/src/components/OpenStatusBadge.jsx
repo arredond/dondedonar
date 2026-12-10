@@ -1,28 +1,34 @@
 import { useOpeningStatus } from '../hooks/useOpeningStatus'
 
-// Renders nothing for permanently closed points (that's handled separately via
-// greyed-out styling) or when opening_hours is missing/unparseable.
+const TONES = {
+  open: { text: 'text-green-600', dot: 'bg-green-500', label: 'Abierto ahora' },
+  closed: { text: 'text-gray-400', dot: 'bg-gray-400', label: 'Cerrado ahora' },
+  temporarilyClosed: {
+    text: 'text-amber-600',
+    dot: 'bg-amber-500',
+    label: 'Cerrado temporalmente',
+  },
+  permanentlyClosed: { text: 'text-brand', dot: 'bg-brand', label: 'Cerrado permanentemente' },
+}
+
+// A point's status right now, refreshed every minute. Renders nothing when
+// opening_hours is missing or unparseable.
 export default function OpenStatusBadge({ openingHours, region }) {
   const status = useOpeningStatus(openingHours, region)
-  if (!status || status.permanentlyClosed) return null
+  if (!status) return null
 
-  if (status.temporarilyClosed) {
-    return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-600">
-        <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-        Cerrado temporalmente
-      </span>
-    )
-  }
+  const tone = status.permanentlyClosed
+    ? TONES.permanentlyClosed
+    : status.temporarilyClosed
+      ? TONES.temporarilyClosed
+      : status.isOpen
+        ? TONES.open
+        : TONES.closed
 
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 text-xs font-medium ${status.isOpen ? 'text-green-600' : 'text-gray-400'}`}
-    >
-      <span
-        className={`w-1.5 h-1.5 rounded-full ${status.isOpen ? 'bg-green-500' : 'bg-gray-400'}`}
-      />
-      {status.isOpen ? 'Abierto ahora' : 'Cerrado ahora'}
+    <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${tone.text}`}>
+      <span className={`w-1.5 h-1.5 rounded-full ${tone.dot}`} />
+      {tone.label}
     </span>
   )
 }

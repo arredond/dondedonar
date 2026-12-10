@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react'
 import { medulaInfo } from '../lib/medula'
 import { regionLink } from '../lib/regions'
+import Button from './Button'
+import IconButton from './IconButton'
+import { CloseIcon } from './icons'
 
 // Shown while "médula" is the selected donation type: how to register as a
 // bone marrow donor in the region the map is on, with its phone, sign-up form
@@ -17,12 +20,9 @@ export default function MedulaInfoCard({ region }) {
 
   if (collapsed) {
     return (
-      <button
-        onClick={() => setCollapsed(false)}
-        className="bg-white rounded-full px-4 py-2 shadow-md text-sm font-medium hover:bg-gray-50 transition-colors"
-      >
+      <Button variant="floating" onClick={() => setCollapsed(false)}>
         Cómo hacerse donante de médula
-      </button>
+      </Button>
     )
   }
 
@@ -32,24 +32,9 @@ export default function MedulaInfoCard({ region }) {
         <p className="text-sm font-semibold text-gray-900">
           Hazte donante de médula{region ? ` en ${region}` : ''}
         </p>
-        <button
-          onClick={() => setCollapsed(true)}
-          aria-label="Ocultar"
-          className="-mt-1 -mr-1 p-1 text-gray-400 hover:text-gray-700 transition-colors"
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          >
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
+        <IconButton label="Ocultar" onClick={() => setCollapsed(true)} className="-mt-1 -mr-1">
+          <CloseIcon />
+        </IconButton>
       </div>
       <p className="mt-1.5 text-sm text-gray-700">{info.summary}</p>
       <p className="mt-1.5 text-xs text-gray-500">
@@ -57,37 +42,25 @@ export default function MedulaInfoCard({ region }) {
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         {info.formUrl && (
-          <a
-            href={info.formUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-red-600 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-red-700 transition-colors"
-          >
+          <Button size="sm" href={info.formUrl}>
             Inscríbete online
-          </a>
+          </Button>
         )}
         {info.phone && (
-          <a
+          <Button
             // "983 328 000 ext. 89133" dials the extension after a pause (the comma)
             href={`tel:${info.phone.replace(/\s*ext\.?\s*/i, ',').replace(/\s/g, '')}`}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
-              info.formUrl
-                ? 'border border-gray-300 text-gray-800 hover:bg-gray-50'
-                : 'bg-red-600 text-white hover:bg-red-700'
-            }`}
+            // The phone is the main action unless there's a form to fill in.
+            variant={info.formUrl ? 'secondary' : 'primary'}
+            size="sm"
           >
             Llamar al {info.phone}
-          </a>
+          </Button>
         )}
         {url && (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-gray-300 px-3.5 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-50 transition-colors"
-          >
+          <Button variant="secondary" size="sm" href={url}>
             Más información
-          </a>
+          </Button>
         )}
       </div>
     </div>

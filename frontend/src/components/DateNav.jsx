@@ -49,11 +49,11 @@ export default DateNav
 function Tab({ top, bottom, active, onClick }) {
   return (
     <button
+      type="button"
+      aria-pressed={active}
       onClick={onClick}
       className={`flex flex-col items-center py-3 border-b-2 transition-colors shrink-0 ${
-        active
-          ? 'border-red-600 text-red-600'
-          : 'border-transparent text-gray-500 hover:text-gray-800'
+        active ? 'border-brand text-brand' : 'border-transparent text-gray-500 hover:text-gray-800'
       }`}
     >
       <span className="text-sm font-semibold whitespace-nowrap">{top}</span>

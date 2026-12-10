@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { isPermanentlyClosed, isTemporarilyClosed } from '../lib/openingHours'
+import { BRAND, INK, WARNING } from '../lib/colors'
 
 // MapLibre 6 looks for its web worker next to its own module file
 // (import.meta.url), which no longer holds once Vite bundles (or pre-bundles,
@@ -47,13 +48,14 @@ function busSvg(color) {
 }
 
 const MARKER_SHADOW = '0 1px 4px rgba(0,0,0,.25)'
-const HOVER_SHADOW = `0 0 0 4px rgba(220,38,38,.3), ${MARKER_SHADOW}`
+// Brand red at 30% opacity (4d = 0x4d / 0xff).
+const HOVER_SHADOW = `0 0 0 4px ${BRAND[600]}4d, ${MARKER_SHADOW}`
 
 function makeMarkerEl(isFixed, isSelected) {
   const el = document.createElement('div')
-  const border = isSelected ? '#dc2626' : '#111827'
-  const bg = isSelected ? '#dc2626' : '#ffffff'
-  const color = isSelected ? '#ffffff' : '#111827'
+  const border = isSelected ? BRAND[600] : INK
+  const bg = isSelected ? BRAND[600] : '#ffffff'
+  const color = isSelected ? '#ffffff' : INK
   el.style.cssText = `
     width:36px;height:36px;border-radius:50%;
     border:2px solid ${border};background:${bg};
@@ -87,15 +89,15 @@ function applyMarkerStyle(
 ) {
   const el = marker.getElement()
   const highlighted = isSelected || isHovered
-  const border = highlighted ? '#dc2626' : isClosedTemporarily ? '#d97706' : '#111827'
-  const bg = isSelected ? '#dc2626' : '#ffffff'
+  const border = highlighted ? BRAND[600] : isClosedTemporarily ? WARNING : INK
+  const bg = isSelected ? BRAND[600] : '#ffffff'
   const color = isSelected
     ? '#ffffff'
     : isHovered
-      ? '#dc2626'
+      ? BRAND[600]
       : isClosedTemporarily
-        ? '#d97706'
-        : '#111827'
+        ? WARNING
+        : INK
   el.style.borderColor = border
   el.style.background = bg
   el.style.boxShadow = isHovered ? HOVER_SHADOW : MARKER_SHADOW

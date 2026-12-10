@@ -38,6 +38,12 @@ jobs:
         env:
           VITE_BASE_URL: /dondedonar/
 
+      # Into dist/storybook/ (after the app build, which empties dist/), so it's
+      # served next to the app at <site>/storybook/.
+      - name: Build Storybook
+        run: npm run storybook:build
+        working-directory: frontend
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist

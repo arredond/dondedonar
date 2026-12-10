@@ -7,6 +7,9 @@ import MapView from './components/MapView'
 import ListPanel from './components/ListPanel'
 import Popup from './components/Popup'
 import MedulaInfoCard from './components/MedulaInfoCard'
+import ShowListButton from './components/ShowListButton'
+import NoneOpenNotice from './components/NoneOpenNotice'
+import { useBloodLevels } from './hooks/useBloodLevels'
 import { useBloodPoints } from './hooks/useBloodPoints'
 import { useNowTick } from './hooks/useNowTick'
 import { getOpenStatus } from './lib/openingHours'
@@ -131,6 +134,8 @@ export default function App() {
   // In regions where bone marrow sign-up starts with a phone call or a form,
   // the map rightly shows no points for it; MedulaInfoCard explains that, so
   // the "nothing open right now" overlay below would only contradict it.
+  const { bloodLevels, hasLoaded: bloodLevelsLoaded } = useBloodLevels(currentRegion)
+
   const medulaHasNoPoints = donationType === 'medula' && medulaInfo(currentRegion).where === 'none'
 
   const handleSelectRegion = region => {
@@ -148,6 +153,8 @@ export default function App() {
         onSelectDonationType={setDonationType}
         region={currentRegion}
         onSelectRegion={handleSelectRegion}
+        bloodLevels={bloodLevels}
+        bloodLevelsLoaded={bloodLevelsLoaded}
       />
       <div className="flex flex-1 overflow-hidden relative">
         <div className="flex-1 relative">
@@ -170,19 +177,7 @@ export default function App() {
             fixedPoints.length > 0 &&
             !loadingMobile &&
             visibleFixedPoints.length + visibleMobilePoints.length === 0 && (
-              <div className="absolute inset-0 z-10 flex items-center justify-center p-4 pointer-events-none">
-                <div className="pointer-events-auto bg-white rounded-2xl shadow-md px-5 py-4 max-w-xs text-center">
-                  <p className="text-sm font-semibold text-gray-900">
-                    Ahora mismo no hay ningún punto abierto
-                  </p>
-                  <button
-                    onClick={() => setSelectedDate(dayjs())}
-                    className="mt-3 rounded-full bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 transition-colors"
-                  >
-                    Ver los puntos de hoy
-                  </button>
-                </div>
-              </div>
+              <NoneOpenNotice onShowToday={() => setSelectedDate(dayjs())} />
             )}
         </div>
 
@@ -223,24 +218,7 @@ export default function App() {
                 locationGranted={userLocation !== null}
               />
             ) : (
-              <button
-                onClick={() => setShowList(true)}
-                className="self-start bg-white rounded-full px-4 py-2 shadow-md text-sm font-medium flex items-center gap-2 hover:bg-gray-50 transition-colors"
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <line x1="3" y1="12" x2="21" y2="12" />
-                  <line x1="3" y1="18" x2="21" y2="18" />
-                </svg>
-                Mostrar lista
-              </button>
+              <ShowListButton onClick={() => setShowList(true)} />
             )}
           </div>
           {/* Mobile: pinned to the bottom edge, and hidden while a point's popup

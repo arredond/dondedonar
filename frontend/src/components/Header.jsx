@@ -15,6 +15,8 @@ export default function Header({
   onSelectDonationType,
   region,
   onSelectRegion,
+  bloodLevels,
+  bloodLevelsLoaded,
 }) {
   return (
     <header
@@ -26,7 +28,7 @@ export default function Header({
         region={region}
         onSelectRegion={onSelectRegion}
       />
-      <BloodLevelBadges region={region} />
+      <BloodLevelBadges region={region} bloodLevels={bloodLevels} hasLoaded={bloodLevelsLoaded} />
     </header>
   )
 }

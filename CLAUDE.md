@@ -22,6 +22,22 @@ bin/dondedonar stop
 
 It keeps its PID and log in `.dondedonar/` (gitignored); check `.dondedonar/dev.log` if the server misbehaves.
 
+## Storybook
+
+Storybook is the source of truth for UI components (from `frontend/`):
+
+```bash
+npm run storybook        # dev server on http://localhost:6006
+npm run storybook:build  # static build into dist/storybook/
+```
+
+- Every component in `frontend/src/components/` has a `<Component>.stories.jsx` next to it. Adding or changing a component means adding or updating its stories in the same commit.
+- Stories use the sample data in `frontend/src/stories/fixtures.js` (shaped like the Supabase GeoJSON / `blood_levels` rows); no story fetches from Supabase.
+- Keep components presentational: call data hooks (`useBloodPoints`, `useBloodLevels`) in `App.jsx` and pass the results down as props, so components render in Storybook without mocks.
+- Build UI from the building blocks rather than by hand: `Button` (variants `primary`/`secondary`/`outline`/`floating`), `IconButton` (needs a `label`), `Dropdown`/`DropdownItem` for any menu, popover or tooltip, and icons from `components/icons.jsx`. Use the `brand` colour (`bg-brand`, `text-brand-700`, ...) for our red, never `red-600`; its values live in `src/lib/colors.js`, shared by `tailwind.config.js` and the map markers.
+- Design tokens and shared patterns (colours, type, card/pill/dropdown styles) are documented in `frontend/src/stories/Foundations.mdx`; update it when introducing a new one.
+- The Pages deploy builds it alongside the app, served at `<site>/storybook/` (https://arredond.github.io/dondedonar/storybook/).
+
 ## Checks
 
 `pre-commit` runs these on every commit (install once with `uv run pre-commit install`; run all with `uv run pre-commit run --all-files`):

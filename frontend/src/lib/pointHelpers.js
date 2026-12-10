@@ -1,10 +1,17 @@
 import { takesMedula } from './medula'
+import { isPermanentlyClosed, isTemporarilyClosed } from './openingHours'
 
 export function getPointInfo(point) {
   const p = point.properties
   const isMobile = Boolean(p.fecha)
   return {
     isMobile,
+    kindLabel: isMobile ? 'Punto móvil' : 'Punto fijo',
+    // Hand-maintained sentinels in opening_hours (see lib/openingHours.js).
+    // Permanently closed points hide their hours and directions; temporarily
+    // closed ones are shown faded (CLOSED_TEMPORARILY_FADE).
+    closedPermanently: isPermanentlyClosed(p.opening_hours),
+    closedTemporarily: isTemporarilyClosed(p.opening_hours),
     name: isMobile ? (p.name ?? '').replace(/^Equipo m[oó]vil en /i, '') : (p.name ?? ''),
     // "direccion"/"localidad"/"horario" are consolidated names every region's
     // ETL output uses regardless of how its own source spells them (see
@@ -40,4 +47,12 @@ export function getPointInfo(point) {
       medula: takesMedula(point),
     },
   }
+}
+
+// How far a temporarily closed point is faded, in the list and in its popup.
+export const CLOSED_TEMPORARILY_FADE = 'opacity-75'
+
+// "350 m" under a kilometre, "3.3 km" from there.
+export function formatDistance(km) {
+  return km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`
 }

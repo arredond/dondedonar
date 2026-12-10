@@ -1,4 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
+import Dropdown from './Dropdown'
+import IconButton from './IconButton'
+import { ChevronLeftIcon, CloseIcon, InfoIcon, SearchIcon } from './icons'
 import PointCard from './PointCard'
 import { getPointInfo } from '../lib/pointHelpers'
 import { haversine } from '../lib/geo'
@@ -15,28 +18,24 @@ function matchesQuery(point, query) {
   return haystack.includes(normalize(query))
 }
 
+// Why distances are approximate: they're measured from the map's centre
+// until the user shares their location.
 function LocationTooltip() {
-  const [open, setOpen] = useState(false)
   return (
-    <button
-      onClick={() => setOpen(v => !v)}
-      className="flex items-center gap-1 text-xs text-amber-600 hover:text-amber-700 transition-colors"
-      aria-label="Información sobre distancias"
+    <Dropdown
+      panel="tooltip"
+      title="Información sobre distancias"
+      label={
+        <>
+          <InfoIcon size={14} />
+          Distancia aproximada
+        </>
+      }
+      triggerClassName="flex items-center gap-1 text-xs text-amber-600 hover:text-amber-700 transition-colors"
     >
-      <span className="relative shrink-0 leading-none">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
-        </svg>
-        {open && (
-          <div className="absolute left-0 top-6 z-30 w-56 bg-gray-900 text-white text-xs font-normal normal-case rounded-xl p-3 shadow-xl leading-relaxed text-left">
-            Las distancias se calculan desde el centro del mapa. Para medidas más precisas, comparte
-            tu ubicación cuando el navegador te lo solicite.
-            <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-gray-900 rotate-45" />
-          </div>
-        )}
-      </span>
-      Distancia aproximada
-    </button>
+      Las distancias se calculan desde el centro del mapa. Para medidas más precisas, comparte tu
+      ubicación cuando el navegador te lo solicite.
+    </Dropdown>
   )
 }
 
@@ -95,61 +94,33 @@ export default function ListPanel({
           {!locationGranted && <LocationTooltip />}
         </div>
         <button
+          type="button"
           onClick={onClose}
           className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-800 transition-colors"
         >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
+          <ChevronLeftIcon />
           Ocultar lista
         </button>
       </div>
       <div className="px-6 py-3 border-b border-gray-100">
         <div className="relative">
-          <svg
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <circle cx="11" cy="11" r="7" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
+          <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Buscar por nombre o dirección"
-            className="w-full pl-9 pr-9 py-2 text-sm bg-gray-100 rounded-full outline-none focus:ring-2 focus:ring-gray-300 placeholder:text-gray-400"
+            aria-label="Buscar por nombre o dirección"
+            className="w-full pl-9 pr-9 py-2 text-sm bg-gray-100 rounded-full outline-none focus:ring-2 focus:ring-brand-200 placeholder:text-gray-400"
           />
           {query && (
-            <button
+            <IconButton
+              label="Borrar búsqueda"
               onClick={() => setQuery('')}
-              aria-label="Borrar búsqueda"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+              className="absolute right-2 top-1/2 -translate-y-1/2"
             >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
+              <CloseIcon />
+            </IconButton>
           )}
         </div>
       </div>

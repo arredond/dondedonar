@@ -10,7 +10,9 @@
     "lint": "oxlint --deny-warnings",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "storybook": "storybook dev -p 6006",
+    "storybook:build": "storybook build --quiet -o dist/storybook"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",
@@ -21,6 +23,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-basic-ssl": "^2.3.0",
@@ -29,6 +33,7 @@
     "oxlint": "^1.90.0",
     "postcss": "^8.4.38",
     "prettier": "^3.9.10",
+    "storybook": "^11.0.3",
     "tailwindcss": "^3.4.4",
     "typescript": "^7.0.2",
     "vite": "^8.3.6"

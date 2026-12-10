@@ -48,6 +48,9 @@ bin/dondedonar start  # instala dependencias si hace falta y arranca Vite en seg
 bin/dondedonar stop
 ```
 
+Los componentes de la interfaz están documentados en [Storybook](https://arredond.github.io/dondedonar/storybook/),
+que se despliega junto al mapa. Para verlo en local: `npm run storybook` desde `frontend/`.
+
 **ETL:**
 ```bash
 cp .env.example .env  # rellenar variables de entorno

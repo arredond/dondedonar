@@ -1,9 +1,11 @@
+import { BRAND } from './src/lib/colors.js'
+
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: ['./index.html', './src/**/*.{js,jsx,mdx}'],
   theme: {
     extend: {
       colors: {
-        brand: '#dc2626',
+        brand: { ...BRAND, DEFAULT: BRAND[600] },
       },
     },
   },

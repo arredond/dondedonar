@@ -1,0 +1,100 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/blocks'
+import { BRAND, INK, WARNING } from '../lib/colors'
+
+<Meta title="Foundations/Overview" />
+
+# dondedonar UI
+
+The source of truth for the app's components. Every component in `src/components/` has a
+`*.stories.jsx` next to it; when you add or change a component, add or update its stories in the
+same commit. Stories use the sample data in `src/stories/fixtures.js`, shaped like what Supabase
+returns, so no story hits the network (except `Map/MapView`, which loads live map tiles).
+
+Components are kept presentational where possible: data hooks (`useBloodPoints`, `useBloodLevels`)
+are called in `App.jsx` and passed down as props.
+
+Build new UI from the **Building blocks** (`Button`, `IconButton`, `Dropdown`, `icons.jsx`) rather
+than styling buttons, menus or SVGs by hand.
+
+Styling is Tailwind's default palette and scale, plus one colour of our own: `brand`, defined in
+`src/lib/colors.js` (which `tailwind.config.js` and the map markers both read). Use `bg-brand`,
+`text-brand`, `hover:bg-brand-700` and so on, never `red-600`, for anything that is our red rather
+than a status colour. The values below are the ones the app actually uses; prefer these over new
+ones.
+
+## Colour
+
+<ColorPalette>
+  <ColorItem
+    title="Brand (brand)"
+    subtitle="Selected state, title links, primary buttons. From src/lib/colors.js"
+    colors={{
+      'brand / brand-600': BRAND[600],
+      'brand-700 (hover)': BRAND[700],
+      'brand-400': BRAND[400],
+      'brand-200': BRAND[200],
+      'brand-50 (selected row)': BRAND[50],
+    }}
+  />
+  <ColorItem
+    title="Text"
+    subtitle="Headings, body, secondary, muted"
+    colors={{
+      'gray-900 (INK)': INK,
+      'gray-700': '#374151',
+      'gray-500': '#6b7280',
+      'gray-400': '#9ca3af',
+    }}
+  />
+  <ColorItem
+    title="Surfaces"
+    subtitle="Cards, hover, search field, dividers"
+    colors={{
+      white: '#ffffff',
+      'gray-50': '#f9fafb',
+      'gray-100': '#f3f4f6',
+      'gray-200': '#e5e7eb',
+    }}
+  />
+  <ColorItem
+    title="Open status"
+    subtitle="Open now, temporarily closed / appointment required"
+    colors={{ 'green-600': '#16a34a', 'amber-600 (WARNING)': WARNING, 'amber-50': '#fffbeb' }}
+  />
+  <ColorItem
+    title="Blood levels"
+    subtitle="The colour each region's source shows, not a scale of our own"
+    colors={{
+      red: '#dc2626',
+      orange: '#f97316',
+      yellow: '#facc15',
+      green: '#16a34a',
+      'unknown (gray-400)': '#9ca3af',
+    }}
+  />
+</ColorPalette>
+
+## Type
+
+System font stack (Tailwind's default `font-sans`).
+
+<Typeset
+  fontSizes={['1.5rem', '1rem', '0.875rem', '0.75rem']}
+  fontWeight={600}
+  sampleText="dónde donar sangre en Comunidad de Madrid"
+/>
+
+- **Title**: `text-base sm:text-2xl font-bold tracking-tight` (HeaderTitle).
+- **Card heading**: `text-sm font-semibold text-gray-900` (`text-base` in Popup).
+- **Body**: `text-sm text-gray-700`.
+- **Meta / labels**: `text-xs text-gray-500`; eyebrow labels (`Punto fijo`) add `uppercase tracking-wide text-gray-400`.
+
+## Shapes and patterns
+
+- **Floating cards** over the map: `bg-white rounded-2xl shadow-md` (`shadow-xl` for Popup and ListPanel).
+- **Buttons**: always `Button` (pill-shaped): `primary` for the main action of a card, `secondary` beside it, `outline` for "Cómo llegar", `floating` over the map. Icon-only buttons are `IconButton`, which requires a `label`.
+- **Dropdowns, menus and tooltips**: always `Dropdown` / `DropdownItem`.
+- **Icons**: from `src/components/icons.jsx`, at 12–16px (20px for close buttons), inheriting the text colour, usually `text-gray-400`.
+- **Layout**: mobile-first; `sm:` / `md:` breakpoints switch overlays to floating panels. Use the viewport toolbar to check both.
+- **Point status**: `OpenStatusBadge` covers open, closed, temporarily closed and permanently closed; temporarily closed points are faded with `CLOSED_TEMPORARILY_FADE` (`lib/pointHelpers.js`).
+- **Accessibility**: anything clickable is a `button` or a link, or else has `role="button"`, `tabIndex={0}` and Enter/Space handling (see `PointCard`). Inputs need a label (`aria-label` is fine).

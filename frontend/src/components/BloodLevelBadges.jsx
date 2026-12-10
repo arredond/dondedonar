@@ -1,5 +1,3 @@
-import { useBloodLevels } from '../hooks/useBloodLevels'
-
 // status is the colour each region's own source shows (etl/utils/crawl/*.py
 // BLOOD_LEVEL_STATUS / BLOOD_LEVEL_COLOURS), so every region keeps its own
 // scale: three steps for Madrid and Castilla y León, four for Galicia. The
@@ -23,9 +21,9 @@ const STATUS_COLOR = {
 const SLOT = 'h-9 flex items-center justify-end shrink-0'
 const DESKTOP_ONLY_SLOT = `hidden sm:flex ${SLOT}`
 
-export default function BloodLevelBadges({ region }) {
-  const { bloodLevels, hasLoaded } = useBloodLevels(region)
-
+// bloodLevels / hasLoaded come from useBloodLevels(region), called in App so
+// this stays a pure view (and renders in Storybook without Supabase).
+export default function BloodLevelBadges({ region, bloodLevels, hasLoaded }) {
   // Still loading, or no region resolved yet — say nothing rather than
   // flash a "no data" message that a moment later turns out to be wrong.
   if (!hasLoaded) return <div className={DESKTOP_ONLY_SLOT} />
