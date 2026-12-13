@@ -1,11 +1,11 @@
-# Puntos de Donación de Sangre de la Comunidad de Madrid
+# Puntos de Donación de Sangre en España
 
 ## [El Mapa](https://arredond.github.io/dondedonar/)
 
 ## El _qué_
 
 Este es un pequeño proyecto para extraer automáticamente los puntos de donación de sangre
-fijos y móviles de la Comunidad de Madrid y plasmarlos en un mapa, junto con otra información
+fijos y móviles de España y plasmarlos en un mapa, junto con otra información
 de interés.
 
 ## El _porqué_
